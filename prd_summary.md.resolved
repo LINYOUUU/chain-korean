@@ -1,0 +1,44 @@
+# Chain Korean: Project PRD & Learning Logic
+
+## 1. Project Overview (PRD)
+
+**Project Goal**: Create a premium, interactive web application for learning Korean vocabulary and phrases through a "chained" progressive reveal methodology.
+
+### Core Features
+- **Unit-Based Organization**: Content is grouped into logical units (e.g., "The Basics").
+- **Chained Progression**: Users start with one card; new cards appear below as the user completes study tasks or correct quiz answers.
+- **Dual Card Types**:
+    - **Study Card**: Introduces a word or phrase with its pronunciation, meaning, cultural details, and related examples.
+    - **Quiz Card**: Tests the user on the immediately preceding concept using multiple-choice options.
+- **Immersive Audio**: Integrated Text-to-Speech (TTS) that auto-plays on card reveal and allows manual replay.
+- **Premium UI/UX**: Modern "Glassmorphism" aesthetic with vibrant background gradients, smooth animations, and responsive design.
+
+### Tech Stack
+- **Frontend**: Vanilla HTML5, CSS3, and JavaScript (ES6+).
+- **Backend/Tooling**: Node.js server ([server.js](file:///Users/gaomenghuan/PY/FT/chain%20korean/chain-korean-web/server.js)) acting as a static file server and a **TTS Proxy** to bypass browser CORS/ORB restrictions.
+- **Data**: Structured JavaScript objects ([data.js](file:///Users/gaomenghuan/PY/FT/chain%20korean/chain-korean-web/data.js)) defining the learning nodes and their hierarchy.
+
+---
+
+## 2. Learning Logic (The "Chain" Method)
+
+The "Chain" method is designed to minimize cognitive load while maximizing contextual retention.
+
+### A. The "I+1" Progressive Reveal
+Instead of showing a list of 20 words at once, the app shows **exactly one**. Only when the user interacts ("Got it" or correct answer) does the next link in the chain appear. This creates a sense of momentum and prevents the user from feeling overwhelmed.
+
+### B. The Study-Quiz Cycle
+The logic follows a tight feedback loop:
+1. **Input (Study)**: User learns "물" (Water).
+2. **Validation (Quiz)**: User immediately identifies "물" from a list.
+3. **Contextual Expansion**: The chain then adds "물을 마시다" (To drink water), building on the word just mastered.
+
+### C. Contextual Association
+- **Segmented Highlighting**: Words within phrases are color-coded (e.g., Red for the root verb, Green for the noun) to help users parse sentence structure visually.
+- **Cultural Nuggets**: Details go beyond translation, adding cultural context (e.g., "Iced Americano culture") to make the language "sticky" in memory.
+
+### D. Multi-Sensory Reinforcement
+Every time a card is revealed, the **Auto-play Audio** triggers. Hearing the native pronunciation while seeing the characters and reading the meaning creates three simultaneous neural connections for the same piece of information.
+
+### E. Scroll-to-Progress
+As the chain grows, the UI automatically scrolls to the newest card, keeping the user's focus at the "edge" of their knowledge.
